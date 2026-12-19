@@ -1224,8 +1224,9 @@ const t=clock.getElapsedTime();
 
 // Smooth scroll-driven 360° turn, with restrained suspended movement.
 fashionScrollCurrent+=(fashionScrollTarget-fashionScrollCurrent)*.075;
-fashionPair.rotation.y=fashionScrollCurrent;
-fashionPair.rotation.x+=(-my*.08-fashionPair.rotation.x)*.018;
+fashionPair.rotation.y=0;
+cap3D.rotation.y=-.38+fashionScrollCurrent;
+hangingTee.rotation.y=.18+fashionScrollCurrent;
 cap3D.rotation.z=-.08+Math.sin(t*.45)*.025;
 hangingTee.rotation.z=.04+Math.sin(t*.65)*.018;
 cap3D.position.y=.75+Math.sin(t*.8)*.035;
