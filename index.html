@@ -377,12 +377,43 @@ nav{height:70px}
 .footer-link{font-size:11px;padding:12px}
 .nav-cta{padding:10px 12px}
 }
+
+/* PREMIUM INTERACTION LAYER */
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{cursor:none}
+a,button,input,textarea,[role="button"]{cursor:none}
+.custom-cursor{position:fixed;left:0;top:0;width:34px;height:34px;border:1px solid rgba(215,255,98,.9);border-radius:50%;pointer-events:none;z-index:1000;transform:translate(-50%,-50%);display:grid;place-items:center;mix-blend-mode:difference;transition:width .22s,height .22s,border-color .22s,background .22s;will-change:transform}
+.custom-cursor span{width:4px;height:4px;border-radius:50%;background:var(--lime);transition:transform .2s}
+.custom-cursor.is-hover{width:62px;height:62px;background:rgba(215,255,98,.12);border-color:var(--lime)}
+.custom-cursor.is-hover span{transform:scale(2.2)}
+.cursor-glow{transition:opacity .25s}
+.page-wipe{position:fixed;inset:0;background:var(--lime);z-index:999;pointer-events:none;transform:scaleY(0);transform-origin:bottom;opacity:.9}
+.page-wipe.play{animation:cinemaWipe .72s cubic-bezier(.76,0,.24,1) both}
+@keyframes cinemaWipe{0%{transform:scaleY(0);transform-origin:bottom}45%{transform:scaleY(1);transform-origin:bottom}55%{transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
+.reveal{opacity:0;transform:translateY(46px) scale(.985);filter:blur(8px);clip-path:inset(0 0 8% 0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s,clip-path .9s}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0);clip-path:inset(0)}
+.section{isolation:isolate}
+.section:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 0%,rgba(215,255,98,.055),transparent 55%);transition:opacity 1s;z-index:-1}
+.section.in-view:before{opacity:1}
+.hero-copy,.hero-art,.project,.product-card,.collab-visual{will-change:transform}
+.magnetic{will-change:transform;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.btn,.btn-ghost,.nav-cta,.footer-link,.project-arrow{position:relative;overflow:hidden}
+.btn:after,.nav-cta:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.28) 48%,transparent 70%);transform:translateX(-130%);transition:transform .65s}
+.btn:hover:after,.nav-cta:hover:after{transform:translateX(130%)}
+.project,.product-card{transform-style:preserve-3d}
+.project img{transform-origin:center;will-change:transform}
+.hero-art{transform-style:preserve-3d}
+@media(pointer:coarse){body,a,button,input,textarea,[role="button"]{cursor:auto}.custom-cursor{display:none}.cursor-glow{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.custom-cursor{display:none}body,a,button{cursor:auto}}
+
 </style>
 </head>
 
 <body>
 <div class="noise"></div>
 <div class="cursor-glow" id="glow"></div>
+<div class="custom-cursor" id="custom-cursor" aria-hidden="true"><span></span></div>
+<div class="page-wipe" id="page-wipe" aria-hidden="true"></div>
 
 <nav>
 <a class="brand" href="#top">RK<span>.</span> STUDIO</a>
@@ -596,6 +627,86 @@ nav{height:70px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
 
 <script>
+
+/* CUSTOM CURSOR + MAGNETIC CONTROLS */
+const customCursor=document.getElementById('custom-cursor');
+const finePointer=window.matchMedia('(pointer:fine)').matches;
+if(customCursor && finePointer){
+ let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+ window.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;},{passive:true});
+ const cursorLoop=()=>{cx+=(tx-cx)*.24;cy+=(ty-cy)*.24;customCursor.style.transform='translate3d('+cx+'px,'+cy+'px,0) translate(-50%,-50%)';requestAnimationFrame(cursorLoop)};
+ cursorLoop();
+ document.querySelectorAll('a,button,[role="button"],.product-card,.project').forEach(el=>{
+  el.addEventListener('pointerenter',()=>customCursor.classList.add('is-hover'));
+  el.addEventListener('pointerleave',()=>customCursor.classList.remove('is-hover'));
+ });
+}
+document.querySelectorAll('.btn,.btn-ghost,.nav-cta,.footer-link').forEach(el=>{
+ el.classList.add('magnetic');
+ el.addEventListener('pointermove',e=>{
+  if(!finePointer)return;
+  const r=el.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+  el.style.transform='translate('+dx*.12+'px,'+dy*.18+'px)';
+ });
+ el.addEventListener('pointerleave',()=>{el.style.transform=''});
+});
+
+/* SCROLL PARALLAX + CINEMATIC SECTION REVEALS */
+const parallaxItems=[
+ {el:document.querySelector('.hero-copy'),speed:-.055},
+ {el:document.querySelector('.hero-art'),speed:.085},
+ {el:document.querySelector('.orbit'),speed:-.12},
+ {el:document.querySelector('.float-tag'),speed:.16}
+].filter(x=>x.el);
+let scrollYLast=window.scrollY,parallaxBusy=false;
+function updateParallax(){
+ const y=window.scrollY;
+ parallaxItems.forEach(({el,speed})=>{
+  const r=el.getBoundingClientRect(),center=r.top+r.height/2-innerHeight/2;
+  if(r.bottom>-120&&r.top<innerHeight+120){
+   const base=el.dataset.parallaxBase||'';
+   el.style.translate='0 '+(center*speed)+'px';
+  }
+ });
+ document.querySelectorAll('.project img,.product-image img').forEach(img=>{
+  const r=img.getBoundingClientRect();
+  if(r.bottom>0&&r.top<innerHeight){
+   const amount=(r.top+r.height/2-innerHeight/2)*-.018;
+   img.style.translate='0 '+amount+'px';
+  }
+ });
+ scrollYLast=y;parallaxBusy=false;
+}
+window.addEventListener('scroll',()=>{if(!parallaxBusy){parallaxBusy=true;requestAnimationFrame(updateParallax)}},{passive:true});
+updateParallax();
+
+const sectionObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting)entry.target.classList.add('in-view');
+ });
+},{threshold:.22});
+document.querySelectorAll('.section,.about-band,footer').forEach(el=>sectionObserver.observe(el));
+
+/* CINEMATIC NAVIGATION WIPE */
+const pageWipe=document.getElementById('page-wipe');
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+ link.addEventListener('click',()=>{
+  if(!pageWipe||!finePointer)return;
+  pageWipe.classList.remove('play');void pageWipe.offsetWidth;pageWipe.classList.add('play');
+ });
+});
+
+/* GENTLE TILT ON PROJECT AND PRODUCT CARDS */
+if(finePointer){
+ document.querySelectorAll('.product-card,.project').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   card.style.transform='perspective(900px) rotateX('+(-y*2.2)+'deg) rotateY('+(x*2.8)+'deg) translateY(-3px)';
+  });
+  card.addEventListener('pointerleave',()=>{card.style.transform=''});
+ });
+}
+
 const glow=document.getElementById('glow');
 const fallbackBulb=document.getElementById('bulb-fallback');
 if(fallbackBulb){
