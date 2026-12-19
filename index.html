@@ -865,99 +865,133 @@ const fill=new THREE.PointLight(0xff784f,1.5,18);
 fill.position.set(-4,-2,3);
 scene.add(fill);
 
-// FLOATING 3D OBJECTS
-const group=new THREE.Group();
-scene.add(group);
+// TWO HERO FASHION OBJECTS: a tailored cap and a hanging T-shirt
+// Clean fabric materials only — no floating wireframes, neon outlines or decorative geometry.
+const fashionPair=new THREE.Group();
+scene.add(fashionPair);
 
-const materials=[
-new THREE.MeshPhysicalMaterial({
-color:0xd7ff62,
-metalness:.68,
-roughness:.2,
-clearcoat:1
-}),
-new THREE.MeshPhysicalMaterial({
-color:0xff784f,
-metalness:.45,
-roughness:.22,
-clearcoat:1
-}),
-new THREE.MeshPhysicalMaterial({
-color:0xd9d8e2,
-metalness:.9,
-roughness:.14
-})
-];
-
-const shapes=[
-new THREE.Mesh(
-new THREE.TorusKnotGeometry(.62,.18,120,16,2,3),
-materials[2]
-),
-new THREE.Mesh(
-new THREE.IcosahedronGeometry(.7,1),
-materials[0]
-),
-new THREE.Mesh(
-new THREE.TorusGeometry(.72,.12,18,90),
-materials[1]
-),
-new THREE.Mesh(
-new THREE.OctahedronGeometry(.62,1),
-materials[2]
-),
-new THREE.Mesh(
-new THREE.TorusKnotGeometry(.42,.12,100,12,3,5),
-materials[0]
-)
-];
-
-shapes.forEach((m,i)=>{
-m.position.set(
-(i-2)*1.45,
-Math.sin(i*2)*1.25,
--1-(i%2)
-);
-m.rotation.set(i*.7,i*.9,0);
-m.scale.setScalar(i===0?1:.72);
-group.add(m);
+const fabricMat=(color,roughness=.88)=>new THREE.MeshStandardMaterial({
+ color, roughness, metalness:.02, side:THREE.DoubleSide
 });
+const darkTrim=new THREE.MeshStandardMaterial({color:0x111722,roughness:.72});
+const threadMat=new THREE.MeshStandardMaterial({color:0x8792a8,roughness:.9});
 
+// CAP — curved crown, visor, inner band and understated tonal stitching.
+const cap3D=new THREE.Group();
+const crownMat=fabricMat(0x26334a,.94);
+const crown=new THREE.Mesh(new THREE.SphereGeometry(.72,64,40,0,Math.PI*2,0,Math.PI*.56),crownMat);
+crown.scale.set(1,1.03,.94);
+crown.position.y=.16;
+cap3D.add(crown);
 
-// FLOATING 3D GARMENTS — sculpted silhouettes, fabric finish and seam piping
-function makeGarment(color,scale,x,y,z,kind){
- const garment=new THREE.Group();
- const shape=new THREE.Shape();
- // Front-facing tee / hoodie silhouette with sleeves and a shaped hem
- shape.moveTo(-.48,.72); shape.lineTo(-.9,.52); shape.lineTo(-1.22,.05);
- shape.lineTo(-.9,-.13); shape.lineTo(-.68,.22); shape.lineTo(-.62,-.88);
- shape.quadraticCurveTo(0,-1.02,.62,-.88); shape.lineTo(.68,.22);
- shape.lineTo(.9,-.13); shape.lineTo(1.22,.05); shape.lineTo(.9,.52);
- shape.lineTo(.48,.72); shape.quadraticCurveTo(0,.52,-.48,.72);
- const geo=new THREE.ExtrudeGeometry(shape,{depth:.12,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.045,bevelThickness:.045});
- geo.computeVertexNormals();
- const fabric=new THREE.MeshPhysicalMaterial({color,metalness:.18,roughness:.56,clearcoat:.35,clearcoatRoughness:.6,side:THREE.DoubleSide});
- const body=new THREE.Mesh(geo,fabric);
- body.position.z=-.06; garment.add(body);
- // collar ring and central woven label
- const collar=new THREE.Mesh(new THREE.TorusGeometry(.19,.045,10,36),new THREE.MeshStandardMaterial({color:0x11141d,roughness:.85}));
- collar.position.set(0,.59,.13); collar.scale.set(1,.55,1); garment.add(collar);
- const label=new THREE.Mesh(new THREE.PlaneGeometry(.28,.12),new THREE.MeshBasicMaterial({color:0xc7ff45,side:THREE.DoubleSide}));
- label.position.set(0,.18,.145); garment.add(label);
- // glowing seam accents along shoulder and sleeve lines
- const seamMat=new THREE.MeshBasicMaterial({color:0xc7ff45,transparent:true,opacity:.82});
- const seamPoints=[new THREE.Vector3(-.48,.68,.16),new THREE.Vector3(-.88,.48,.16),new THREE.Vector3(-1.12,.08,.16),new THREE.Vector3(-.9,-.02,.16)];
- const seam=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seamPoints),32,.009,6,false),seamMat);
- garment.add(seam);
- garment.scale.setScalar(scale); garment.position.set(x,y,z);
- garment.rotation.set(.12,-.22,.18);
- garment.userData.floatOffset=Math.random()*6.28;
- return garment;
+const capBand=new THREE.Mesh(new THREE.TorusGeometry(.59,.055,12,64),darkTrim);
+capBand.scale.set(1,.48,.94);
+capBand.position.y=-.16;
+cap3D.add(capBand);
+
+// A broad, softly curved visor, shaped as a smooth extruded crescent.
+const visorShape=new THREE.Shape();
+visorShape.moveTo(-.58,-.05);
+visorShape.quadraticCurveTo(-.78,-.48,-.48,-.78);
+visorShape.quadraticCurveTo(0,-.98,.48,-.78);
+visorShape.quadraticCurveTo(.78,-.48,.58,-.05);
+visorShape.quadraticCurveTo(0,-.22,-.58,-.05);
+const visorGeo=new THREE.ExtrudeGeometry(visorShape,{depth:.07,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.035,bevelThickness:.035,curveSegments:24});
+visorGeo.computeVertexNormals();
+const visor=new THREE.Mesh(visorGeo,crownMat);
+visor.rotation.x=-Math.PI/2;
+visor.position.set(0,-.12,.25);
+cap3D.add(visor);
+
+// Small top button and subtle panel seams.
+const capButton=new THREE.Mesh(new THREE.SphereGeometry(.075,20,14),crownMat);
+capButton.position.set(0,.88,0);
+cap3D.add(capButton);
+function capSeam(points){
+ const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+ const seam=new THREE.Mesh(new THREE.TubeGeometry(curve,36,.006,5,false),threadMat);
+ seam.material.transparent=true; seam.material.opacity=.22;
+ cap3D.add(seam);
 }
-const tee3D=makeGarment(0x252b3b,.78,-2.65,-.15,-.2,'tee');
-const hoodie3D=makeGarment(0x9ca8c6,.57,2.8,-1.05,-1.2,'hoodie');
-hoodie3D.rotation.z=-.25; hoodie3D.rotation.y=.45;
-group.add(tee3D,hoodie3D);
+capSeam([[0,.84,0],[0,.68,.28],[0,.32,.61],[0,.03,.67]]);
+capSeam([[0,.84,0],[.34,.68,.25],[.55,.32,.45],[.58,.02,.49]]);
+capSeam([[0,.84,0],[-.34,.68,.25],[-.55,.32,.45],[-.58,.02,.49]]);
+cap3D.scale.setScalar(.82);
+cap3D.position.set(-1.65,.75,.1);
+cap3D.rotation.set(.12,-.38,-.08);
+fashionPair.add(cap3D);
+
+// HANGING T-SHIRT — fabric body suspended from a real-shaped hanger and hook.
+const hangingTee=new THREE.Group();
+const shirtShape=new THREE.Shape();
+shirtShape.moveTo(-.48,.72);
+shirtShape.lineTo(-.91,.52);
+shirtShape.lineTo(-1.2,.08);
+shirtShape.quadraticCurveTo(-1.23,-.02,-1.12,-.10);
+shirtShape.lineTo(-.88,-.22);
+shirtShape.lineTo(-.69,.12);
+shirtShape.lineTo(-.64,-.88);
+shirtShape.quadraticCurveTo(0,-.98,.64,-.88);
+shirtShape.lineTo(.69,.12);
+shirtShape.lineTo(.88,-.22);
+shirtShape.lineTo(1.12,-.10);
+shirtShape.quadraticCurveTo(1.23,-.02,1.2,.08);
+shirtShape.lineTo(.91,.52);
+shirtShape.lineTo(.48,.72);
+shirtShape.quadraticCurveTo(0,.52,-.48,.72);
+const shirtGeo=new THREE.ExtrudeGeometry(shirtShape,{
+ depth:.13,bevelEnabled:true,bevelSegments:5,steps:1,
+ bevelSize:.045,bevelThickness:.045,curveSegments:18
+});
+shirtGeo.computeVertexNormals();
+const shirtMat=fabricMat(0xe8eaf0,.97);
+const shirtFront=new THREE.Mesh(shirtGeo,shirtMat);
+shirtFront.position.z=-.065;
+hangingTee.add(shirtFront);
+
+// Natural dark inner collar, kept flush with the neckline.
+const shirtCollar=new THREE.Mesh(new THREE.TorusGeometry(.19,.035,10,40),darkTrim);
+shirtCollar.position.set(0,.59,.14);
+shirtCollar.scale.set(1,.52,1);
+hangingTee.add(shirtCollar);
+
+// Hanger shoulder bar follows the shirt shape; a curved metal hook rises above it.
+const hangerMat=new THREE.MeshStandardMaterial({color:0x9ca7ba,metalness:.72,roughness:.3});
+const hangerCurve=new THREE.CatmullRomCurve3([
+ new THREE.Vector3(-.78,.82,.02),new THREE.Vector3(-.42,1.04,.02),
+ new THREE.Vector3(0,1.16,.02),new THREE.Vector3(.42,1.04,.02),
+ new THREE.Vector3(.78,.82,.02)
+]);
+const hangerBar=new THREE.Mesh(new THREE.TubeGeometry(hangerCurve,48,.025,10,false),hangerMat);
+hangingTee.add(hangerBar);
+const hookCurve=new THREE.CatmullRomCurve3([
+ new THREE.Vector3(0,1.14,.02),new THREE.Vector3(0,1.38,.02),
+ new THREE.Vector3(.06,1.52,.02),new THREE.Vector3(.19,1.48,.02),
+ new THREE.Vector3(.2,1.35,.02)
+]);
+const hangerHook=new THREE.Mesh(new THREE.TubeGeometry(hookCurve,32,.022,10,false),hangerMat);
+hangingTee.add(hangerHook);
+
+// Soft, unobtrusive hem and sleeve folds add depth without graphic outlines.
+const foldMat=fabricMat(0xc8ccd5,.98);
+const fold1=new THREE.Mesh(new THREE.SphereGeometry(.12,18,12),foldMat);
+fold1.scale.set(2.1,.18,.28); fold1.position.set(-.28,-.79,.11);
+hangingTee.add(fold1);
+const fold2=fold1.clone(); fold2.position.set(.3,-.82,.11); hangingTee.add(fold2);
+
+hangingTee.scale.setScalar(.72);
+hangingTee.position.set(1.55,-.48,-.05);
+hangingTee.rotation.set(.04,.18,.04);
+fashionPair.add(hangingTee);
+
+// Scroll-linked full turns: one smooth 360° rotation over the first 1,400 px.
+let fashionScrollTarget=0, fashionScrollCurrent=0;
+function updateFashionScroll(){
+ const range=Math.max(900,Math.min(1400,innerHeight*1.65));
+ fashionScrollTarget=Math.max(0,Math.min(1,window.scrollY/range))*Math.PI*2;
+}
+window.addEventListener('scroll',updateFashionScroll,{passive:true});
+updateFashionScroll();
 
 // REALISTIC INTERACTIVE HANGING BULB
 const bulbPivot=new THREE.Group();
@@ -1188,23 +1222,14 @@ requestAnimationFrame(animate);
 
 const t=clock.getElapsedTime();
 
-// Animate floating objects
-group.children.forEach((m,i)=>{
-m.rotation.x+=.002+(i*.0005);
-m.rotation.y+=.004;
-m.position.y+=Math.sin(t+i)*.0009;
-});
-
-// Mouse-responsive movement
-group.rotation.y+=(mx-group.rotation.y)*.018;
-group.rotation.x+=(-my-group.rotation.x)*.018;
-
-// Slow suspended movement on the 3D clothing silhouettes
-tee3D.rotation.y=Math.sin(t*.42)*.32;
-tee3D.rotation.z=.18+Math.sin(t*.7)*.07;
-tee3D.position.y=-.15+Math.sin(t*1.1+tee3D.userData.floatOffset)*.12;
-hoodie3D.rotation.y=.45+Math.sin(t*.36+2)*.38;
-hoodie3D.position.y=-1.05+Math.sin(t*.9+hoodie3D.userData.floatOffset)*.1;
+// Smooth scroll-driven 360° turn, with restrained suspended movement.
+fashionScrollCurrent+=(fashionScrollTarget-fashionScrollCurrent)*.075;
+fashionPair.rotation.y=fashionScrollCurrent;
+fashionPair.rotation.x+=(-my*.08-fashionPair.rotation.x)*.018;
+cap3D.rotation.z=-.08+Math.sin(t*.45)*.025;
+hangingTee.rotation.z=.04+Math.sin(t*.65)*.018;
+cap3D.position.y=.75+Math.sin(t*.8)*.035;
+hangingTee.position.y=-.48+Math.sin(t*.72+1.4)*.045;
 // Gentle hanging bulb movement
 bulbPivot.rotation.z=Math.sin(t*.75)*.045;
 bulbPivot.rotation.x=Math.sin(t*.5)*.018;
