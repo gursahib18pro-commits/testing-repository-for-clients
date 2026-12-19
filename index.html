@@ -463,7 +463,7 @@ footer{background:#05070c}
 .film-frame:after{background:linear-gradient(90deg,rgba(5,8,15,.42),transparent 62%),linear-gradient(0deg,rgba(5,8,15,.5),transparent 48%)}
 .film-caption{left:clamp(14px,3vw,30px);bottom:clamp(14px,3vw,25px);max-width:75%;pointer-events:none}
 .film-index{right:clamp(12px,3vw,28px);top:clamp(12px,3vw,25px)}
-.film-frame video::-webkit-media-controls{z-index:5}
+.film-frame video{pointer-events:none;-webkit-user-select:none;user-select:none}
 @media(max-width:600px){
  .film-section{padding:76px 5vw}
  .film-heading{margin-bottom:22px}
@@ -592,7 +592,7 @@ footer{background:#05070c}
   <p>A cinematic streetwear interlude. Motion, fabric and attitude — built to make the portfolio feel like a fashion campaign, not a template.</p>
  </div>
  <div class="film-frame reveal">
-  <video autoplay muted loop playsinline controls preload="metadata" poster="https://images.pexels.com/photos/10264852/pexels-photo-10264852.jpeg?auto=compress&cs=tinysrgb&w=1600">
+  <video autoplay muted loop playsinline preload="auto" disablepictureinpicture poster="https://images.pexels.com/photos/10264852/pexels-photo-10264852.jpeg?auto=compress&cs=tinysrgb&w=1600">
    <source src="https://www.pexels.com/download/video/10264853/" type="video/mp4">
    Your browser does not support embedded video.
   </video>
