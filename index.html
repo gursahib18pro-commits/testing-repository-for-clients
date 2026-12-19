@@ -318,7 +318,7 @@ inset:0;
 width:100%;
 height:100%;
 pointer-events:auto;
-z-index:2;
+z-index:4;
 cursor:default
 }
 
@@ -669,7 +669,8 @@ group.add(m);
 
 // REALISTIC INTERACTIVE HANGING BULB
 const bulbPivot=new THREE.Group();
-bulbPivot.position.set(2.15,.7,.35);
+bulbPivot.position.set(1.65,-.25,1.15);
+bulbPivot.scale.setScalar(1.35);
 scene.add(bulbPivot);
 
 // Hanging cable
@@ -827,11 +828,11 @@ function setBulb(on){
 
 bulbOn=on;
 
-bulbLight.intensity=on?3.2:0;
+bulbLight.intensity=on?5.5:0;
 
-filamentMat.emissiveIntensity=on?3.5:0;
+filamentMat.emissiveIntensity=on?5:0;
 
-glowMat.opacity=on ? 0.22 : 0;
+glowMat.opacity=on ? 0.3 : 0;
 
 bulbPivot.userData.on=on;
 
@@ -845,7 +846,7 @@ setBulb(false);
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
 
-const clickable=[bulbPivot];
+const clickable=[globe,cap,neck,filament,cable,...bulbPivot.children];
 
 renderer.domElement.addEventListener('pointermove',e=>{
 
