@@ -541,7 +541,7 @@ nav{height:70px}
 
 <div class="footer-links">
 <a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
-<a href="mailto:hello@example.com">Email ↗</a>
+<a href="mailto:gursahib18pro@gmail.com">Email me ↗</a>
 <a href="#top">Back to top ↑</a>
 </div>
 </div>
@@ -669,7 +669,7 @@ group.add(m);
 
 // REALISTIC INTERACTIVE HANGING BULB
 const bulbPivot=new THREE.Group();
-bulbPivot.position.set(2.75,2.35,.35);
+bulbPivot.position.set(2.15,.7,.35);
 scene.add(bulbPivot);
 
 // Hanging cable
@@ -679,10 +679,10 @@ roughness:.88
 });
 
 const cableCurve=new THREE.CatmullRomCurve3([
-new THREE.Vector3(0,3.1,0),
-new THREE.Vector3(.015,2.55,0),
-new THREE.Vector3(-.025,1.9,0),
-new THREE.Vector3(0,1.35,0)
+new THREE.Vector3(0,2.25,0),
+new THREE.Vector3(.015,1.95,0),
+new THREE.Vector3(-.025,1.55,0),
+new THREE.Vector3(0,1.3,0)
 ]);
 
 const cable=new THREE.Mesh(
@@ -831,7 +831,7 @@ bulbLight.intensity=on?3.2:0;
 
 filamentMat.emissiveIntensity=on?3.5:0;
 
-glowMat.opacity=on?.13:0;
+glowMat.opacity=on ? 0.22 : 0;
 
 bulbPivot.userData.on=on;
 
@@ -845,12 +845,7 @@ setBulb(false);
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
 
-const clickable=[
-globe,
-cap,
-neck,
-filament
-];
+const clickable=[bulbPivot];
 
 renderer.domElement.addEventListener('pointermove',e=>{
 
@@ -862,7 +857,7 @@ pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
 raycaster.setFromCamera(pointer,camera);
 
 renderer.domElement.style.cursor=
-raycaster.intersectObjects(clickable,false).length
+raycaster.intersectObjects(clickable,true).length
 ?'pointer'
 :'default';
 
