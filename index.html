@@ -406,6 +406,56 @@ a,button,input,textarea,[role="button"]{cursor:none}
 @media(pointer:coarse){body,a,button,input,textarea,[role="button"]{cursor:auto}.custom-cursor{display:none}.cursor-glow{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.custom-cursor{display:none}body,a,button{cursor:auto}}
 
+
+/* FUTURE FASHION / CINEMATIC UPGRADE */
+:root{--bg:#07080d;--panel:#10131b;--panel2:#171b27;--ink:#f3f5ff;--muted:#9299ad;--line:rgba(190,210,255,.16);--lime:#c7ff45;--orange:#ff5b7f}
+body{background:radial-gradient(ellipse at 50% -20%,#18243a 0%,#090b12 48%,#050609 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(120,170,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.035) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+nav{background:rgba(5,7,12,.82);border-color:rgba(170,195,255,.17)}
+.hero{min-height:820px}
+.hero:before{background:radial-gradient(circle,rgba(90,125,255,.19),transparent 68%);filter:blur(30px)}
+.hero-copy{z-index:5}
+.eyebrow,.kicker{color:#c7ff45}
+h1{ text-shadow:0 10px 55px rgba(130,160,255,.12)}
+h1 .outline{-webkit-text-stroke:1px rgba(200,215,255,.72)}
+.portrait{border:1px solid rgba(190,210,255,.22);box-shadow:0 35px 100px #000c,0 0 55px #7895ff1c}
+.portrait:after{background:linear-gradient(180deg,transparent 35%,rgba(5,7,12,.94))}
+.orbit{border-color:#90a9ff66;box-shadow:0 0 45px #718fff18,inset 0 0 45px #718fff12}
+.orbit:before,.orbit:after{border-color:#a5baff35}
+.orbit-dot{background:#c7ff45;box-shadow:0 0 28px #c7ff45}
+.float-tag{background:#c7ff45;box-shadow:0 15px 50px #000b,0 0 35px #c7ff4530}
+.marquee{background:#0a0d15;border-color:#a9baff22}
+.section{background:transparent}
+.products{background:linear-gradient(180deg,rgba(12,16,26,.92),rgba(7,9,15,.98));border-block:1px solid rgba(170,195,255,.1)}
+.product-card{background:linear-gradient(145deg,#171d2b,#0e111a);border-color:rgba(170,195,255,.2);box-shadow:0 18px 60px #0004}
+.product-image{background:radial-gradient(circle at 50% 40%,#35415d,#121722 70%)}
+.product-card:hover{border-color:#c7ff45;box-shadow:0 20px 65px #718fff1e}
+.project{border-color:rgba(170,195,255,.2);box-shadow:0 24px 70px #0005}
+.project:after{background:linear-gradient(180deg,rgba(5,7,12,.02) 20%,rgba(5,7,12,.9))}
+.collab-visual{border:1px solid rgba(170,195,255,.2);box-shadow:0 25px 70px #0006}
+.about-band{background:linear-gradient(100deg,#c7ff45,#d8ff7c);box-shadow:0 0 80px #c7ff4518}
+footer{background:#05070c}
+.btn{background:#c7ff45;box-shadow:0 0 25px #c7ff4520}
+.btn:hover{box-shadow:0 0 45px #c7ff4545}
+.cursor-glow{background:radial-gradient(circle,rgba(110,145,255,.16),transparent 68%)}
+.page-wipe{background:#c7ff45}
+.film-section{padding:110px 5vw;background:linear-gradient(180deg,#080b13,#101626 48%,#080a10);border-block:1px solid rgba(170,195,255,.13);position:relative;overflow:hidden}
+.film-section:before{content:"";position:absolute;width:65vw;height:65vw;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#526fff20,transparent 68%);pointer-events:none}
+.film-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px;position:relative}
+.film-heading h2{font:600 clamp(42px,6vw,78px)/.95 var(--display);letter-spacing:-.065em;margin:14px 0 0}
+.film-heading p{max-width:330px;color:#9da6bb;font-size:13px;line-height:1.8}
+.film-frame{position:relative;aspect-ratio:16/7;min-height:260px;overflow:hidden;border:1px solid rgba(180,200,255,.25);background:#111827;box-shadow:0 30px 90px #0009}
+.film-frame video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78) contrast(1.12) brightness(.72)}
+.film-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,8,15,.65),transparent 70%),linear-gradient(0deg,rgba(5,8,15,.55),transparent 55%)}
+.film-caption{position:absolute;z-index:2;left:30px;bottom:25px;font:11px var(--mono);letter-spacing:2px;color:#c7ff45}
+.film-caption strong{display:block;font:600 clamp(24px,4vw,48px) var(--display);letter-spacing:-.04em;color:#fff;margin-top:10px}
+.film-index{position:absolute;z-index:2;right:28px;top:25px;font:10px var(--mono);letter-spacing:2px;color:#e1e8ff}
+.film-credit{font:10px var(--mono);color:#858da2;margin-top:14px;letter-spacing:.5px}
+.film-credit a{color:#c7ff45;text-decoration:underline;text-underline-offset:3px}
+#three-canvas{z-index:4}
+@media(max-width:850px){.film-heading{display:block}.film-heading p{margin-top:18px}.film-frame{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.film-frame video{animation:none}}
+
 </style>
 </head>
 
@@ -419,6 +469,7 @@ a,button,input,textarea,[role="button"]{cursor:none}
 <a class="brand" href="#top">RK<span>.</span> STUDIO</a>
 <div class="nav-mid">
 <a href="#work">Selected work</a>
+<a href="#film">Motion film</a>
 <a href="#drops">Product drops</a>
 <a href="#about">About</a>
 </div>
@@ -507,6 +558,23 @@ a,button,input,textarea,[role="button"]{cursor:none}
 </a>
 </div>
 </div>
+</section>
+
+
+<section class="film-section" id="film">
+ <div class="film-heading reveal">
+  <div><div class="kicker">02 / Motion campaign</div><h2>Wear the<br>future.</h2></div>
+  <p>A cinematic streetwear interlude. Motion, fabric and attitude — built to make the portfolio feel like a fashion campaign, not a template.</p>
+ </div>
+ <div class="film-frame reveal">
+  <video autoplay muted loop playsinline controls preload="metadata" poster="https://images.pexels.com/photos/10264852/pexels-photo-10264852.jpeg?auto=compress&cs=tinysrgb&w=1600">
+   <source src="https://www.pexels.com/download/video/10264853/" type="video/mp4">
+   Your browser does not support embedded video.
+  </video>
+  <div class="film-index">RK / MOTION STUDY 001</div>
+  <div class="film-caption">STREETWEAR / CULTURE / MOVEMENT<strong>MAKE AN ENTRANCE.</strong></div>
+ </div>
+ <p class="film-credit">Footage: cottonbro studio via <a href="https://www.pexels.com/video/man-and-woman-in-streetwear-10264852/" target="_blank" rel="noreferrer">Pexels · free-to-use clip</a>. Check the clip's current license before commercial client use.</p>
 </section>
 
 <section class="section products" id="drops">
@@ -685,7 +753,7 @@ const sectionObserver=new IntersectionObserver(entries=>{
   if(entry.isIntersecting)entry.target.classList.add('in-view');
  });
 },{threshold:.22});
-document.querySelectorAll('.section,.about-band,footer').forEach(el=>sectionObserver.observe(el));
+document.querySelectorAll('.section,.film-section,.about-band,footer').forEach(el=>sectionObserver.observe(el));
 
 /* CINEMATIC NAVIGATION WIPE */
 const pageWipe=document.getElementById('page-wipe');
@@ -829,6 +897,42 @@ m.rotation.set(i*.7,i*.9,0);
 m.scale.setScalar(i===0?1:.72);
 group.add(m);
 });
+
+
+// FLOATING 3D GARMENTS — sculpted silhouettes, fabric finish and seam piping
+function makeGarment(color,scale,x,y,z,kind){
+ const garment=new THREE.Group();
+ const shape=new THREE.Shape();
+ // Front-facing tee / hoodie silhouette with sleeves and a shaped hem
+ shape.moveTo(-.48,.72); shape.lineTo(-.9,.52); shape.lineTo(-1.22,.05);
+ shape.lineTo(-.9,-.13); shape.lineTo(-.68,.22); shape.lineTo(-.62,-.88);
+ shape.quadraticCurveTo(0,-1.02,.62,-.88); shape.lineTo(.68,.22);
+ shape.lineTo(.9,-.13); shape.lineTo(1.22,.05); shape.lineTo(.9,.52);
+ shape.lineTo(.48,.72); shape.quadraticCurveTo(0,.52,-.48,.72);
+ const geo=new THREE.ExtrudeGeometry(shape,{depth:.12,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.045,bevelThickness:.045});
+ geo.computeVertexNormals();
+ const fabric=new THREE.MeshPhysicalMaterial({color,metalness:.18,roughness:.56,clearcoat:.35,clearcoatRoughness:.6,side:THREE.DoubleSide});
+ const body=new THREE.Mesh(geo,fabric);
+ body.position.z=-.06; garment.add(body);
+ // collar ring and central woven label
+ const collar=new THREE.Mesh(new THREE.TorusGeometry(.19,.045,10,36),new THREE.MeshStandardMaterial({color:0x11141d,roughness:.85}));
+ collar.position.set(0,.59,.13); collar.scale.set(1,.55,1); garment.add(collar);
+ const label=new THREE.Mesh(new THREE.PlaneGeometry(.28,.12),new THREE.MeshBasicMaterial({color:0xc7ff45,side:THREE.DoubleSide}));
+ label.position.set(0,.18,.145); garment.add(label);
+ // glowing seam accents along shoulder and sleeve lines
+ const seamMat=new THREE.MeshBasicMaterial({color:0xc7ff45,transparent:true,opacity:.82});
+ const seamPoints=[new THREE.Vector3(-.48,.68,.16),new THREE.Vector3(-.88,.48,.16),new THREE.Vector3(-1.12,.08,.16),new THREE.Vector3(-.9,-.02,.16)];
+ const seam=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seamPoints),32,.009,6,false),seamMat);
+ garment.add(seam);
+ garment.scale.setScalar(scale); garment.position.set(x,y,z);
+ garment.rotation.set(.12,-.22,.18);
+ garment.userData.floatOffset=Math.random()*6.28;
+ return garment;
+}
+const tee3D=makeGarment(0x252b3b,.78,-2.65,-.15,-.2,'tee');
+const hoodie3D=makeGarment(0x9ca8c6,.57,2.8,-1.05,-1.2,'hoodie');
+hoodie3D.rotation.z=-.25; hoodie3D.rotation.y=.45;
+group.add(tee3D,hoodie3D);
 
 // REALISTIC INTERACTIVE HANGING BULB
 const bulbPivot=new THREE.Group();
@@ -1070,6 +1174,12 @@ m.position.y+=Math.sin(t+i)*.0009;
 group.rotation.y+=(mx-group.rotation.y)*.018;
 group.rotation.x+=(-my-group.rotation.x)*.018;
 
+// Slow suspended movement on the 3D clothing silhouettes
+tee3D.rotation.y=Math.sin(t*.42)*.32;
+tee3D.rotation.z=.18+Math.sin(t*.7)*.07;
+tee3D.position.y=-.15+Math.sin(t*1.1+tee3D.userData.floatOffset)*.12;
+hoodie3D.rotation.y=.45+Math.sin(t*.36+2)*.38;
+hoodie3D.position.y=-1.05+Math.sin(t*.9+hoodie3D.userData.floatOffset)*.1;
 // Gentle hanging bulb movement
 bulbPivot.rotation.z=Math.sin(t*.75)*.045;
 bulbPivot.rotation.x=Math.sin(t*.5)*.018;
