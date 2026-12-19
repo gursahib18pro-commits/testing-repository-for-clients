@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0d">
+<title>RAHUL KUMAR — Creator / Visual Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0b0b0d;
+--panel:#141417;
+--panel2:#1b1b20;
+--ink:#f4f0e9;
+--muted:#96949b;
+--line:rgba(255,255,255,.13);
+--lime:#d7ff62;
+--orange:#ff784f;
+--font:'Manrope',sans-serif;
+--display:'Space Grotesk',sans-serif;
+--mono:'DM Mono',monospace
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.noise{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:20;
+opacity:.055;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")
+}
+
+.cursor-glow{
+position:fixed;
+width:320px;
+height:320px;
+border-radius:50%;
+background:radial-gradient(circle,rgba(215,255,98,.09),transparent 68%);
+pointer-events:none;
+z-index:0;
+transform:translate(-50%,-50%)
+}
+
+nav{
+height:82px;
+padding:0 5vw;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--line);
+position:relative;
+z-index:5;
+background:rgba(11,11,13,.75);
+backdrop-filter:blur(16px)
+}
+
+.brand{font:700 19px var(--display);letter-spacing:-1px}
+.brand span{color:var(--lime)}
+.nav-mid{display:flex;gap:34px;color:#c3c0c7;font:11px var(--mono);text-transform:uppercase;letter-spacing:1.2px}
+.nav-mid a:hover{color:var(--lime)}
+.nav-cta{border:1px solid var(--line);padding:12px 17px;border-radius:30px;font:11px var(--mono);letter-spacing:1px;text-transform:uppercase;transition:.25s}
+.nav-cta:hover{background:var(--lime);color:#111;border-color:var(--lime)}
+
+.hero{
+min-height:760px;
+padding:65px 5vw 80px;
+position:relative;
+display:grid;
+grid-template-columns:1.02fr .98fr;
+align-items:center;
+gap:20px;
+overflow:hidden
+}
+
+.hero:before{
+content:"";
+position:absolute;
+width:650px;
+height:650px;
+right:6%;
+top:5%;
+background:radial-gradient(circle,rgba(215,255,98,.105),transparent 66%);
+filter:blur(12px)
+}
+
+.hero-copy{position:relative;z-index:2}
+.eyebrow{font:11px var(--mono);letter-spacing:2px;color:var(--lime);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--lime)}
+
+h1{
+font:700 clamp(64px,9vw,142px)/.86 var(--display);
+letter-spacing:-.085em;
+margin:30px 0 28px;
+text-transform:uppercase
+}
+
+h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(244,240,233,.75)}
+h1 .lime{color:var(--lime)}
+.hero-desc{font-size:15px;line-height:1.8;color:#b4b1b8;max-width:440px}
+.hero-actions{display:flex;align-items:center;gap:14px;margin-top:34px;flex-wrap:wrap}
+
+.btn{
+display:inline-flex;
+align-items:center;
+gap:18px;
+padding:16px 20px;
+background:var(--lime);
+color:#111;
+border-radius:3px;
+font:700 11px var(--mono);
+text-transform:uppercase;
+letter-spacing:1px;
+transition:.25s
+}
+
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 35px #d7ff6230}
+.btn-ghost{border:1px solid var(--line);padding:15px 19px;font:11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.hero-note{font:10px var(--mono);color:#77747d;margin-top:50px;letter-spacing:1px}
+
+.hero-art{
+height:610px;
+position:relative;
+z-index:1;
+perspective:1000px
+}
+
+.portrait{
+position:absolute;
+width:62%;
+height:82%;
+right:10%;
+top:8%;
+border-radius:48% 48% 8px 8px;
+overflow:hidden;
+background:#27272a;
+box-shadow:0 35px 90px #0009;
+transform:rotate(3deg)
+}
+
+.portrait img{width:100%;height:100%;object-fit:cover;filter:saturate(.72) contrast(1.08)}
+.portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#08080a 100%)}
+.art-label{position:absolute;right:0;bottom:7%;font:10px var(--mono);letter-spacing:2px;writing-mode:vertical-rl;color:#9a979f}
+
+.orbit{
+position:absolute;
+width:250px;
+height:250px;
+left:0;
+top:12%;
+border:1px solid #d7ff6255;
+border-radius:50%;
+animation:spin 18s linear infinite
+}
+
+.orbit:before,.orbit:after{
+content:"";
+position:absolute;
+border:1px solid #d7ff6233;
+border-radius:50%;
+inset:20px;
+transform:rotateX(65deg)
+}
+
+.orbit:after{inset:42px;transform:rotateY(65deg)}
+.orbit-dot{position:absolute;width:12px;height:12px;background:var(--lime);border-radius:50%;top:22px;right:33px;box-shadow:0 0 24px var(--lime)}
+
+.float-tag{
+position:absolute;
+left:2%;
+bottom:16%;
+background:var(--lime);
+color:#111;
+padding:15px 18px;
+font:700 10px var(--mono);
+letter-spacing:1px;
+transform:rotate(-7deg);
+box-shadow:0 15px 40px #0008
+}
+
+.floating-shirt{
+position:absolute;
+width:155px;
+right:-1%;
+top:0;
+filter:drop-shadow(0 24px 22px #0009);
+animation:float 5s ease-in-out infinite
+}
+
+.floating-star{
+position:absolute;
+width:75px;
+height:75px;
+left:13%;
+bottom:10%;
+color:var(--orange);
+animation:spin 15s linear infinite
+}
+
+.bulb-hint{
+position:absolute;
+right:2%;
+top:4%;
+z-index:3;
+font:9px var(--mono);
+letter-spacing:1.2px;
+color:#f2d18b;
+text-shadow:0 0 12px #ffb52e88;
+pointer-events:none
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0) rotate(7deg)}
+50%{transform:translateY(-22px) rotate(-2deg)}
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.marquee{
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);
+padding:18px 0;
+overflow:hidden;
+white-space:nowrap;
+background:#101013
+}
+
+.marquee-track{
+display:inline-flex;
+gap:38px;
+animation:marquee 28s linear infinite;
+font:11px var(--mono);
+letter-spacing:2px;
+color:#c8c5cc;
+text-transform:uppercase
+}
+
+.marquee b{color:var(--lime);font-weight:400}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+.section{padding:125px 5vw;position:relative}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+.kicker{font:10px var(--mono);color:var(--lime);letter-spacing:2px;text-transform:uppercase}
+.section h2{font:600 clamp(42px,6vw,78px)/.98 var(--display);letter-spacing:-.065em;margin:16px 0 0}
+.section-intro{max-width:330px;color:var(--muted);font-size:13px;line-height:1.8}
+
+.work-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.project{position:relative;min-height:520px;background:var(--panel);overflow:hidden;border:1px solid var(--line)}
+.project.small{min-height:380px}
+.project img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(.75)}
+.project:hover img{transform:scale(1.055)}
+.project:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.83))}
+.project-meta{position:absolute;z-index:1;bottom:26px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:end}
+.project-meta h3{font:600 28px var(--display);margin:8px 0 0}
+.project-meta p{font:10px var(--mono);color:#c9c5cd;letter-spacing:1px;margin:0}
+.project-arrow{width:42px;height:42px;border:1px solid #ffffff80;border-radius:50%;display:grid;place-items:center;font-size:20px}
+.project-stack{display:grid;gap:22px}
+
+.products{background:#111114}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product-card{background:#19191e;border:1px solid var(--line);padding:14px;position:relative;overflow:hidden;transition:.3s}
+.product-card:hover{transform:translateY(-7px);border-color:#d7ff6270}
+.product-image{height:330px;background:#24242a;position:relative;overflow:hidden;display:grid;place-items:center}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.product-card:hover .product-image img{transform:scale(1.06)}
+.product-no{position:absolute;top:15px;left:15px;font:10px var(--mono);color:#b5b1bb}
+.product-info{display:flex;justify-content:space-between;align-items:start;padding:18px 4px 8px}
+.product-info h3{font:600 17px var(--display);margin:0 0 5px}
+.product-info p{font:10px var(--mono);color:var(--muted);margin:0;letter-spacing:1px}
+.product-info span{font:11px var(--mono);color:var(--lime)}
+
+.collab{display:grid;grid-template-columns:.85fr 1.15fr;gap:7vw;align-items:center}
+.collab-visual{height:570px;position:relative;background:#202026;overflow:hidden}
+.collab-visual img{width:100%;height:100%;object-fit:cover;filter:saturate(.65)}
+.collab-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#d7ff621f,transparent 50%,#0008)}
+.collab-stamp{position:absolute;z-index:1;right:-25px;bottom:45px;background:var(--orange);color:#151515;padding:22px;font:700 11px var(--mono);transform:rotate(-7deg);letter-spacing:1px}
+.collab-copy h2{font:600 clamp(48px,6vw,82px)/.95 var(--display);letter-spacing:-.07em;margin:18px 0 25px}
+.collab-copy p{color:#aaa7af;font-size:14px;line-height:1.9;max-width:470px}
+.collab-list{border-top:1px solid var(--line);margin-top:35px}
+.collab-row{display:flex;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line);font:11px var(--mono);letter-spacing:1px;color:#d8d5dc}
+.collab-row span:last-child{color:var(--lime)}
+
+.about-band{
+background:var(--lime);
+color:#111;
+padding:70px 5vw;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:30px
+}
+
+.about-band h2{font:700 clamp(35px,5vw,65px)/.95 var(--display);letter-spacing:-.06em;margin:0;max-width:750px}
+.about-band a{border:1px solid #111;padding:16px 20px;font:11px var(--mono);white-space:nowrap;transition:.2s}
+.about-band a:hover{background:#111;color:var(--lime)}
+
+footer{padding:65px 5vw 30px;background:#09090b}
+.footer-top{display:flex;justify-content:space-between;gap:40px;align-items:start;padding-bottom:60px}
+.footer-title{font:700 clamp(48px,8vw,105px)/.85 var(--display);letter-spacing:-.08em}
+.footer-title span{color:var(--lime)}
+.footer-links{display:flex;gap:24px;font:10px var(--mono);color:#aaa7af;text-transform:uppercase;letter-spacing:1px}
+.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;color:#77747d;font:9px var(--mono);letter-spacing:1px}
+.demo-disclaimer{color:#77747d;font:9px var(--mono);letter-spacing:.8px;margin-top:20px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:none}
+
+#three-canvas{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:auto;
+z-index:2;
+cursor:default
+}
+
+@media(max-width:850px){
+nav{height:70px}
+.nav-mid{display:none}
+.hero{grid-template-columns:1fr;padding-top:75px;min-height:auto}
+.hero-art{height:520px;margin-top:20px}
+.hero h1{font-size:clamp(65px,16vw,115px)}
+.section{padding:85px 6vw}
+.section-head{display:block}
+.section-intro{margin-top:20px}
+.work-grid,.collab{grid-template-columns:1fr}
+.project{min-height:430px}
+.project-stack{grid-template-columns:1fr 1fr}
+.project.small{min-height:290px}
+.product-grid{grid-template-columns:1fr 1fr}
+.product-image{height:260px}
+.collab-visual{height:470px}
+.about-band{align-items:start;flex-direction:column}
+.footer-top{flex-direction:column}
+.footer-links{flex-wrap:wrap}
+}
+
+@media(max-width:520px){
+.hero{padding-left:6vw;padding-right:6vw}
+.hero-art{height:400px}
+.portrait{width:70%;height:82%;right:7%}
+.orbit{width:175px;height:175px}
+.floating-shirt{width:110px}
+.float-tag{font-size:8px}
+.project-stack{grid-template-columns:1fr}
+.project,.project.small{min-height:370px}
+.product-grid{grid-template-columns:1fr}
+.product-image{height:350px}
+.section-head{margin-bottom:30px}
+.collab-visual{height:390px}
+.footer-bottom{gap:15px;flex-direction:column}
+.nav-cta{padding:10px 12px}
+}
+</style>
+</head>
+
+<body>
+<div class="noise"></div>
+<div class="cursor-glow" id="glow"></div>
+
+<nav>
+<a class="brand" href="#top">RK<span>.</span> STUDIO</a>
+<div class="nav-mid">
+<a href="#work">Selected work</a>
+<a href="#drops">Product drops</a>
+<a href="#about">About</a>
+</div>
+<a class="nav-cta" href="#contact">Let's collaborate ↗</a>
+</nav>
+
+<main id="top">
+
+<section class="hero">
+<div class="hero-copy">
+<div class="eyebrow">Creator · Visual storyteller · 2026</div>
+<h1>Make<br><span class="outline">it</span> <span class="lime">move.</span></h1>
+<p class="hero-desc">I'm Rahul Kumar — a creator exploring the space between streetwear, product design and digital culture. I turn ideas into visuals people remember.</p>
+<div class="hero-actions">
+<a class="btn" href="#work">Explore my world <span>↗</span></a>
+<a class="btn-ghost" href="#contact">Work with me</a>
+</div>
+<div class="hero-note">BASED IN INDIA · AVAILABLE FOR SELECT COLLABORATIONS</div>
+</div>
+
+<div class="hero-art">
+<div class="orbit"><i class="orbit-dot"></i></div>
+<div class="portrait">
+<img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1100&q=88" alt="Streetwear editorial portrait">
+</div>
+<div class="float-tag">CREATIVE<br>ENERGY / 001</div>
+<div class="art-label">INDEPENDENT CREATOR — 20 / 26</div>
+<div class="bulb-hint">CLICK THE BULB · ON / OFF</div>
+
+<svg class="floating-star" viewBox="0 0 100 100" fill="none">
+<path d="M50 2L60 37L96 24L70 50L96 76L60 63L50 98L40 63L4 76L30 50L4 24L40 37Z" stroke="currentColor" stroke-width="2"/>
+</svg>
+
+<svg class="floating-shirt" viewBox="0 0 180 190" fill="none">
+<path d="M53 18L18 34L4 78L36 91L47 70V178H133V70L144 91L176 78L162 34L127 18C119 32 108 39 90 39C72 39 61 32 53 18Z" fill="#D7FF62" stroke="#111" stroke-width="3"/>
+<path d="M67 22C70 43 110 43 113 22" stroke="#111" stroke-width="3"/>
+<text x="90" y="112" text-anchor="middle" fill="#111" font-family="monospace" font-size="15" font-weight="bold">RK</text>
+<path d="M59 139H121" stroke="#111" stroke-width="2"/>
+</svg>
+</div>
+</section>
+
+<div class="marquee">
+<div class="marquee-track">
+<span>CREATIVE DIRECTION <b>✳</b> STREET CULTURE <b>✳</b> PRODUCT STORIES <b>✳</b> COLLABORATIONS <b>✳</b> VISUAL EXPERIMENTS <b>✳</b></span>
+<span>CREATIVE DIRECTION <b>✳</b> STREET CULTURE <b>✳</b> PRODUCT STORIES <b>✳</b> COLLABORATIONS <b>✳</b> VISUAL EXPERIMENTS <b>✳</b></span>
+</div>
+</div>
+
+<section class="section" id="work">
+<div class="section-head reveal">
+<div>
+<div class="kicker">01 / Selected visuals</div>
+<h2>Ideas made<br>visible.</h2>
+</div>
+<p class="section-intro">A visual playground for campaigns, creator projects and product concepts. Every frame starts with a point of view.</p>
+</div>
+
+<div class="work-grid reveal">
+<a class="project" href="#drops">
+<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=88" alt="Streetwear fashion editorial">
+<div class="project-meta">
+<div><p>CAMPAIGN / 001</p><h3>Off the grid</h3></div>
+<span class="project-arrow">↗</span>
+</div>
+</a>
+
+<div class="project-stack">
+<a class="project small" href="#drops">
+<img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1000&q=85" alt="Fashion clothing detail">
+<div class="project-meta">
+<div><p>PRODUCT STORY / 002</p><h3>Form study</h3></div>
+<span class="project-arrow">↗</span>
+</div>
+</a>
+
+<a class="project small" href="#drops">
+<img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1000&q=85" alt="Streetwear styling">
+<div class="project-meta">
+<div><p>CREATOR SERIES / 003</p><h3>Everyday uniform</h3></div>
+<span class="project-arrow">↗</span>
+</div>
+</a>
+</div>
+</div>
+</section>
+
+<section class="section products" id="drops">
+<div class="section-head reveal">
+<div>
+<div class="kicker">02 / Product playground</div>
+<h2>Objects with<br>attitude.</h2>
+</div>
+<p class="section-intro">Concept product stories and wearable experiments. A place to showcase design thinking, styling and the details behind each piece.</p>
+</div>
+
+<div class="product-grid reveal">
+<article class="product-card">
+<div class="product-image">
+<span class="product-no">DROP 001 / 026</span>
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Minimal graphic T-shirt">
+</div>
+<div class="product-info">
+<div><h3>Signal Tee</h3><p>HEAVYWEIGHT / GRAPHIC</p></div>
+<span>01 — 03</span>
+</div>
+</article>
+
+<article class="product-card">
+<div class="product-image">
+<span class="product-no">DROP 002 / 026</span>
+<img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85" alt="Streetwear jacket">
+</div>
+<div class="product-info">
+<div><h3>After Hours</h3><p>UTILITY / OUTERWEAR</p></div>
+<span>02 — 03</span>
+</div>
+</article>
+
+<article class="product-card">
+<div class="product-image">
+<span class="product-no">DROP 003 / 026</span>
+<img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85" alt="Fashion apparel collection">
+</div>
+<div class="product-info">
+<div><h3>Offbeat Set</h3><p>DAILY WEAR / CAPSULE</p></div>
+<span>03 — 03</span>
+</div>
+</article>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="collab">
+<div class="collab-visual reveal">
+<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88" alt="Fashion creator collaboration editorial">
+<div class="collab-stamp">GOOD PEOPLE.<br>GOOD IDEAS.</div>
+</div>
+
+<div class="collab-copy reveal">
+<div class="kicker">03 / The person behind it</div>
+<h2>More than<br>a post.</h2>
+<p>I'm Rahul, a 20-year-old creator interested in the culture around what we wear and what we make. I enjoy teaming up with creators and brands to build visual stories that feel fresh, considered and full of character.</p>
+<p>This space brings together selected concepts, product showcases and collaboration highlights.</p>
+
+<div class="collab-list">
+<div class="collab-row"><span>CREATOR COLLABORATIONS</span><span>OPEN ↗</span></div>
+<div class="collab-row"><span>PRODUCT SHOWCASES</span><span>OPEN ↗</span></div>
+<div class="collab-row"><span>CAMPAIGN CONCEPTS</span><span>OPEN ↗</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="about-band">
+<h2>Have a product worth putting in the spotlight?</h2>
+<a href="#contact">Let's make something ↗</a>
+</div>
+
+</main>
+
+<footer id="contact">
+<div class="footer-top">
+<div>
+<div class="kicker">04 / Start a conversation</div>
+<div class="footer-title">Let's make<br><span>noise.</span></div>
+<p class="demo-disclaimer">DEMO CONCEPT WEBSITE · PROFILE DETAILS AND PROJECTS ARE PLACEHOLDERS</p>
+</div>
+
+<div class="footer-links">
+<a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
+<a href="mailto:hello@example.com">Email ↗</a>
+<a href="#top">Back to top ↑</a>
+</div>
+</div>
+
+<div class="footer-bottom">
+<span>© 2026 RAHUL KUMAR — CREATOR PORTFOLIO CONCEPT</span>
+<span>DESIGNED TO STAND OUT / INDIA</span>
+</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+
+<script>
+const glow=document.getElementById('glow');
+
+window.addEventListener('pointermove',e=>{
+glow.style.left=e.clientX+'px';
+glow.style.top=e.clientY+'px';
+});
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// THREE.JS 3D SCENE
+try{
+
+const host=document.querySelector('.hero-art');
+
+const scene=new THREE.Scene();
+
+const camera=new THREE.PerspectiveCamera(
+42,
+host.clientWidth/host.clientHeight,
+.1,
+100
+);
+
+camera.position.z=8;
+
+const renderer=new THREE.WebGLRenderer({
+alpha:true,
+antialias:true
+});
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(host.clientWidth,host.clientHeight);
+renderer.domElement.id='three-canvas';
+host.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff,1.15));
+
+const key=new THREE.PointLight(0xd7ff62,2.5,20);
+key.position.set(3,4,5);
+scene.add(key);
+
+const fill=new THREE.PointLight(0xff784f,1.5,18);
+fill.position.set(-4,-2,3);
+scene.add(fill);
+
+// FLOATING 3D OBJECTS
+const group=new THREE.Group();
+scene.add(group);
+
+const materials=[
+new THREE.MeshPhysicalMaterial({
+color:0xd7ff62,
+metalness:.68,
+roughness:.2,
+clearcoat:1
+}),
+new THREE.MeshPhysicalMaterial({
+color:0xff784f,
+metalness:.45,
+roughness:.22,
+clearcoat:1
+}),
+new THREE.MeshPhysicalMaterial({
+color:0xd9d8e2,
+metalness:.9,
+roughness:.14
+})
+];
+
+const shapes=[
+new THREE.Mesh(
+new THREE.TorusKnotGeometry(.62,.18,120,16,2,3),
+materials[2]
+),
+new THREE.Mesh(
+new THREE.IcosahedronGeometry(.7,1),
+materials[0]
+),
+new THREE.Mesh(
+new THREE.TorusGeometry(.72,.12,18,90),
+materials[1]
+),
+new THREE.Mesh(
+new THREE.OctahedronGeometry(.62,1),
+materials[2]
+),
+new THREE.Mesh(
+new THREE.TorusKnotGeometry(.42,.12,100,12,3,5),
+materials[0]
+)
+];
+
+shapes.forEach((m,i)=>{
+m.position.set(
+(i-2)*1.45,
+Math.sin(i*2)*1.25,
+-1-(i%2)
+);
+m.rotation.set(i*.7,i*.9,0);
+m.scale.setScalar(i===0?1:.72);
+group.add(m);
+});
+
+// REALISTIC INTERACTIVE HANGING BULB
+const bulbPivot=new THREE.Group();
+bulbPivot.position.set(2.75,2.35,.35);
+scene.add(bulbPivot);
+
+// Hanging cable
+const cableMat=new THREE.MeshStandardMaterial({
+color:0x25252a,
+roughness:.88
+});
+
+const cableCurve=new THREE.CatmullRomCurve3([
+new THREE.Vector3(0,3.1,0),
+new THREE.Vector3(.015,2.55,0),
+new THREE.Vector3(-.025,1.9,0),
+new THREE.Vector3(0,1.35,0)
+]);
+
+const cable=new THREE.Mesh(
+new THREE.TubeGeometry(cableCurve,40,.025,8,false),
+cableMat
+);
+
+bulbPivot.add(cable);
+
+// Metallic bulb socket
+const capMat=new THREE.MeshStandardMaterial({
+color:0xaaa9a5,
+metalness:.92,
+roughness:.24
+});
+
+const cap=new THREE.Mesh(
+new THREE.CylinderGeometry(.22,.25,.42,48),
+capMat
+);
+
+cap.position.y=1.15;
+bulbPivot.add(cap);
+
+// Metal socket rings
+for(let i=0;i<5;i++){
+
+const ring=new THREE.Mesh(
+new THREE.TorusGeometry(.235,.025,10,48),
+capMat
+);
+
+ring.rotation.x=Math.PI/2;
+ring.position.y=1.31-i*.075;
+bulbPivot.add(ring);
+
+}
+
+// Transparent glass globe
+const glassMat=new THREE.MeshPhysicalMaterial({
+color:0xfff2ce,
+metalness:0,
+roughness:.08,
+transmission:.88,
+transparent:true,
+opacity:.48,
+thickness:.35,
+ior:1.45,
+clearcoat:1
+});
+
+const globe=new THREE.Mesh(
+new THREE.SphereGeometry(.48,64,48),
+glassMat
+);
+
+globe.scale.set(1,1.16,1);
+globe.position.y=.65;
+bulbPivot.add(globe);
+
+// Glass neck
+const neck=new THREE.Mesh(
+new THREE.CylinderGeometry(.19,.23,.28,40),
+glassMat
+);
+
+neck.position.y=1.03;
+bulbPivot.add(neck);
+
+// Glowing filament
+const filamentMat=new THREE.MeshStandardMaterial({
+color:0xffb52e,
+emissive:0xff9d18,
+emissiveIntensity:0
+});
+
+const filamentCurve=new THREE.CatmullRomCurve3([
+new THREE.Vector3(-.13,.45,0),
+new THREE.Vector3(-.1,.68,0),
+new THREE.Vector3(0,.78,0),
+new THREE.Vector3(.1,.68,0),
+new THREE.Vector3(.13,.45,0)
+]);
+
+const filament=new THREE.Mesh(
+new THREE.TubeGeometry(filamentCurve,40,.018,8,false),
+filamentMat
+);
+
+bulbPivot.add(filament);
+
+// Filament support wires
+const filamentSupports=new THREE.MeshStandardMaterial({
+color:0xb5a88a,
+metalness:.55,
+roughness:.4
+});
+
+[-.13,.13].forEach(x=>{
+
+const support=new THREE.Mesh(
+new THREE.CylinderGeometry(.012,.012,.35,8),
+filamentSupports
+);
+
+support.position.set(x,.43,0);
+bulbPivot.add(support);
+
+});
+
+// Warm yellow light
+const bulbLight=new THREE.PointLight(
+0xffb52e,
+0,
+7,
+2
+);
+
+bulbLight.position.set(0,.65,.2);
+bulbPivot.add(bulbLight);
+
+// Soft glow around bulb
+const glowMat=new THREE.MeshBasicMaterial({
+color:0xffbd45,
+transparent:true,
+opacity:0,
+depthWrite:false
+});
+
+const bulbGlow=new THREE.Mesh(
+new THREE.SphereGeometry(.85,32,24),
+glowMat
+);
+
+bulbGlow.position.copy(bulbLight.position);
+bulbPivot.add(bulbGlow);
+
+// Turn bulb on and off
+let bulbOn=false;
+
+function setBulb(on){
+
+bulbOn=on;
+
+bulbLight.intensity=on?3.2:0;
+
+filamentMat.emissiveIntensity=on?3.5:0;
+
+glowMat.opacity=on?.13:0;
+
+bulbPivot.userData.on=on;
+
+host.style.cursor='pointer';
+
+}
+
+setBulb(false);
+
+// Detect clicks on the bulb
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+const clickable=[
+globe,
+cap,
+neck,
+filament
+];
+
+renderer.domElement.addEventListener('pointermove',e=>{
+
+const rect=renderer.domElement.getBoundingClientRect();
+
+pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+
+raycaster.setFromCamera(pointer,camera);
+
+renderer.domElement.style.cursor=
+raycaster.intersectObjects(clickable,false).length
+?'pointer'
+:'default';
+
+});
+
+renderer.domElement.addEventListener('click',e=>{
+
+const rect=renderer.domElement.getBoundingClientRect();
+
+pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+
+raycaster.setFromCamera(pointer,camera);
+
+if(raycaster.intersectObjects(clickable,false).length){
+setBulb(!bulbOn);
+}
+
+});
+
+// ANIMATION
+const clock=new THREE.Clock();
+
+let mx=0;
+let my=0;
+
+window.addEventListener('pointermove',e=>{
+mx=(e.clientX/innerWidth-.5)*.6;
+my=(e.clientY/innerHeight-.5)*.4;
+});
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+const t=clock.getElapsedTime();
+
+// Animate floating objects
+group.children.forEach((m,i)=>{
+m.rotation.x+=.002+(i*.0005);
+m.rotation.y+=.004;
+m.position.y+=Math.sin(t+i)*.0009;
+});
+
+// Mouse-responsive movement
+group.rotation.y+=(mx-group.rotation.y)*.018;
+group.rotation.x+=(-my-group.rotation.x)*.018;
+
+// Gentle hanging bulb movement
+bulbPivot.rotation.z=Math.sin(t*.75)*.045;
+bulbPivot.rotation.x=Math.sin(t*.5)*.018;
+
+renderer.render(scene,camera);
+
+}
+
+animate();
+
+// Responsive canvas
+new ResizeObserver(()=>{
+
+camera.aspect=host.clientWidth/host.clientHeight;
+camera.updateProjectionMatrix();
+
+renderer.setSize(
+host.clientWidth,
+host.clientHeight
+);
+
+}).observe(host);
+
+}catch(e){
+
+console.log(
+'3D enhancement unavailable; static design remains active.'
+);
+
+}
+</script>
+
+</body>
+</html>
