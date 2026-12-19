@@ -398,6 +398,9 @@ nav{height:70px}
 <div class="float-tag">CREATIVE<br>ENERGY / 001</div>
 <div class="art-label">INDEPENDENT CREATOR — 20 / 26</div>
 <div class="bulb-hint">CLICK THE BULB · ON / OFF</div>
+<div class="bulb-fallback" id="bulb-fallback" role="button" tabindex="0" aria-label="Turn light bulb on or off" aria-pressed="false">
+ <span class="wire"></span><span class="socket"></span><span class="glass"><span class="filament"></span></span><span class="stem"></span><span class="base"></span>
+</div>
 
 <svg class="floating-star" viewBox="0 0 100 100" fill="none">
 <path d="M50 2L60 37L96 24L70 50L96 76L60 63L50 98L40 63L4 76L30 50L4 24L40 37Z" stroke="currentColor" stroke-width="2"/>
@@ -556,6 +559,17 @@ nav{height:70px}
 
 <script>
 const glow=document.getElementById('glow');
+const fallbackBulb=document.getElementById('bulb-fallback');
+if(fallbackBulb){
+ const toggleFallback=()=>{
+  const isOn=fallbackBulb.classList.toggle('is-on');
+  fallbackBulb.setAttribute('aria-pressed',String(isOn));
+ };
+ fallbackBulb.addEventListener('click',toggleFallback);
+ fallbackBulb.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleFallback();}
+ });
+}
 
 window.addEventListener('pointermove',e=>{
 glow.style.left=e.clientX+'px';
@@ -587,7 +601,7 @@ host.clientWidth/host.clientHeight,
 100
 );
 
-camera.position.z=8;
+camera.position.set(0,0,9.5);
 
 const renderer=new THREE.WebGLRenderer({
 alpha:true,
@@ -669,8 +683,8 @@ group.add(m);
 
 // REALISTIC INTERACTIVE HANGING BULB
 const bulbPivot=new THREE.Group();
-bulbPivot.position.set(1.65,-.25,1.15);
-bulbPivot.scale.setScalar(1.35);
+bulbPivot.position.set(1.05,-.2,1.0);
+bulbPivot.scale.setScalar(1.2);
 scene.add(bulbPivot);
 
 // Hanging cable
@@ -873,7 +887,7 @@ pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
 
 raycaster.setFromCamera(pointer,camera);
 
-if(raycaster.intersectObjects(clickable,false).length){
+if(raycaster.intersectObjects(clickable,true).length){
 setBulb(!bulbOn);
 }
 
@@ -916,6 +930,9 @@ renderer.render(scene,camera);
 }
 
 animate();
+host.classList.add('three-ready');
+const fallbackBulb=document.getElementById('bulb-fallback');
+if(fallbackBulb) fallbackBulb.style.display='none';
 
 // Responsive canvas
 new ResizeObserver(()=>{
